@@ -3,12 +3,19 @@
 /** @var App\Entity\Menu[] $menusALaUne */
 ?>
 
+<!-- La page d'accueil se trouve dans le <main> ouvert par header.php.
+     Chaque partie de la page est une <section> avec son titre : h1 pour la page, puis h2, puis h3.
+     Les lecteurs d'écran peuvent ainsi passer d'une partie à l'autre par les titres. -->
+
+<!-- Bannière : img-fluid adapte l'image à la largeur de l'écran -->
 <div class="px-4 pt-5 pb-3 mb-0 text-center"> <img class="d-block mx-auto mb-4 rounded-5 img-fluid" src="/public/assets/images/logo_vite_gourmand_degrade_premium.svg" alt="Logo Vite & Gourmand" width="450">
     <div class="col-lg-6 mx-auto">
         <p class="lead mb-4">Votre traiteur en ligne pour tous vos événements (mariages, anniversaires, réceptions...)</p>
     </div>
 </div>
-<div class="container col-xxl-8 px-4 pt-0 pb-5">
+<!-- Présentation : sur téléphone, le texte et la photo sont l'un sous l'autre (col-12) ;
+     à partir des grands écrans, ils sont côte à côte (col-lg-6), la photo à droite (flex-lg-row-reverse) -->
+<section class="container col-xxl-8 px-4 pt-0 pb-5">
     <div class="row flex-lg-row-reverse align-items-center g-5 pb-5">
         <div class="col-12 col-lg-6"> <img src="/public/assets/images/julie-jose.jpg" class="d-block mx-auto img-fluid rounded-3" alt="José et Julie préparant un buffet dans leur cuisine" width="700" height="500" loading="lazy"> </div>
         <div class="col-lg-6">
@@ -16,7 +23,10 @@
             <p class="lead">Nous sommes José et Julie, passionnés de cuisine et de convivialité, situés à Bordeaux. Notre mission : vous offrir des plats faits maison, savoureux et adaptés à tous vos événements. Que ce soit pour un mariage, un anniversaire ou une réception, nous mettons tout notre savoir-faire pour régaler vos invités et rendre votre moment inoubliable.</p>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Événements : 2 cartes par ligne sur téléphone (row-cols-2), 4 sur grand écran (row-cols-lg-4).
+     Les icônes sont décoratives : aria-hidden="true" les cache aux lecteurs d'écran -->
 <section class="container px-4 py-5">
     <h2 class="pb-2 border-bottom text-center">Pour tous vos événements</h2>
     <div class="row g-4 py-4 row-cols-2 row-cols-lg-4">
@@ -41,6 +51,7 @@
     </div>
 </section>
 
+<!-- Menus du moment : les cartes viennent du partiel _cards.php, le même que sur la page des menus -->
 <?php if (!empty($menusALaUne)) { ?>
     <section class="container px-4 pb-5">
         <h2 class="pb-2 border-bottom text-center">Nos menus du moment</h2>
@@ -56,6 +67,7 @@
     </section>
 <?php } ?>
 
+<!-- Avis validés par un employé : seul le prénom du client est affiché (RGPD) -->
 <?php if (!empty($avisValides)) { ?>
     <section class="container my-5">
         <h2 class="text-center mb-4">Ils nous ont fait confiance</h2>

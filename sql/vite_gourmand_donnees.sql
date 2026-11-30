@@ -118,6 +118,9 @@ INSERT INTO `plat` (`plat_id`, `titre_plat`, `photo`, `type_plat`) VALUES
 (43, 'Makrout aux dattes', '', 'dessert');
 
 -- menu
+-- 11 menus de test, qui couvrent tous les thèmes et tous les régimes, pour tester les filtres.
+-- Colonnes : titre, nombre minimum de personnes, prix par personne, description, stock restant,
+-- thème, régime, conditions et nom de la photo (dans public/assets/images/menu).
 INSERT INTO `menu` (`menu_id`, `titre`, `nombre_personne_minimum`, `prix_par_personne`, `description`, `quantite_restante`, `theme_id`, `regime_id`, `conditions`, `photo`) VALUES
 (1, 'Menu de Noël', 10, 42.00, 'Un menu festif pour les fêtes de fin d\'année.', 20, 1, 1, 'À commander au moins 7 jours avant la prestation. À conserver au réfrigérateur.', 'menu-noel.jpg'),
 (2, 'Menu de Pâques', 8, 39.00, 'Un repas de printemps en famille, autour d\'un gigot d\'agneau et de douceurs chocolatées.', 15, 2, 1, 'À commander au moins 7 jours avant la prestation. À conserver au réfrigérateur.', 'menu-paques.jpg'),
@@ -270,6 +273,11 @@ INSERT INTO `menu_plat` (`menu_id`, `plat_id`) VALUES
 (11, 43);
 
 -- commande
+-- Des commandes à tous les statuts, pour tester le suivi, l'espace employé et les statistiques.
+-- Les prix respectent les règles du cahier des charges, par exemple :
+--   CMD-20261112-1E0901 : 27 personnes pour le Menu Entreprise Express (24 €, minimum 15)
+--   27 ≥ 15 + 5, donc 10 % de réduction : 27 × 24 € = 648 € → 583,20 € ; livraison à Bordeaux : 0 €
+-- pret_materiel / restitution_materiel : 1 = oui, 0 = non.
 INSERT INTO `commande` (`numero_commande`, `date_commande`, `date_prestation`, `heure_livraison`, `adresse_livraison`, `ville_livraison`, `distance_km`, `prix_menu`, `nombre_personne`, `prix_livraison`, `statut`, `pret_materiel`, `restitution_materiel`, `utilisateur_id`, `menu_id`) VALUES
 ('CMD-20261110-6E6F00', '2026-11-10 11:00:45', '2026-11-29', '17:00:00', '19 rue des lilas', 'Bordeaux', 4.19, 756.00, 20, 0.00, 'terminée', 0, 0, 11, 7),
 ('CMD-20261112-1E0901', '2026-11-12 10:04:17', '2026-11-16', '11:00:00', '19 rue des lilas', 'Bordeaux', 4.19, 583.20, 27, 0.00, 'terminée', 1, 1, 11, 9),

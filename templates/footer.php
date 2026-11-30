@@ -7,12 +7,17 @@ use App\Tools\NavigationTools;
 
 </main>
 <div class="container">
+    <!-- footer : pied de page commun à toutes les pages -->
     <footer class="d-flex flex-column align-items-center py-3 my-4 border-top border-dark border-2">
-        <ul class="nav w-100 justify-content-center align-items-center list-unstyled mb-3">
-            <?php foreach ($mainMenu as $item) {  ?>
-                <li><a href="/index.php?controller=<?= $item['controller'] ?>&action=<?= $item['action'] ?> " class="nav-link px-2 <?= NavigationTools::addActiveClass($item['controller'], $item['action']) ?>"><?= $item['label'] ?></a></li>
-            <?php } ?>
-        </ul>
+        <nav class="w-100" aria-label="Menu du pied de page">
+            <ul class="nav justify-content-center align-items-center list-unstyled mb-3">
+                <?php foreach ($mainMenu as $item) {  ?>
+                    <li><a href="/index.php?controller=<?= $item['controller'] ?>&action=<?= $item['action'] ?>" class="nav-link px-2 <?= NavigationTools::addActiveClass($item['controller'], $item['action']) ?>"><?= $item['label'] ?></a></li>
+                <?php } ?>
+            </ul>
+        </nav>
+        <!-- Mobile first : les trois blocs sont empilés et centrés sur téléphone (flex-column),
+        puis côte à côte à partir de la tablette (flex-md-row) -->
         <div class="w-100 d-flex flex-column flex-md-row justify-content-between align-items-center mb-3">
             <div class="mb-3 mb-md-0 text-center text-md-start">
                 <p class="mb-2"> 🍽️ <strong>Vite & Gourmand</strong> - Traiteur en ligne</p>
@@ -39,11 +44,13 @@ use App\Tools\NavigationTools;
             </div>
             <div>
                 <p class="mb-0 text-body-secondary">© <?= date('Y') ?> - Tous droits réservés </p>
-                <ul class="nav flex-column align-items-center list-unstyled mb-0">
-                    <li><a href="/index.php?controller=page&action=mentionsLegales" class="nav-link px-2 link-primary">Mentions légales</a></li>
-                    <li><a href="/index.php?controller=page&action=cgv" class="nav-link px-2 link-primary">Conditions générales de vente</a></li>
-                    <li><a href="/index.php?controller=page&action=cgu" class="nav-link px-2 link-primary">Conditions générales d’Utilisation</a></li>
-                </ul>
+                <nav aria-label="Informations légales">
+                    <ul class="nav flex-column align-items-center list-unstyled mb-0">
+                        <li><a href="/index.php?controller=page&action=mentionsLegales" class="nav-link px-2 link-primary">Mentions légales</a></li>
+                        <li><a href="/index.php?controller=page&action=cgv" class="nav-link px-2 link-primary">Conditions générales de vente</a></li>
+                        <li><a href="/index.php?controller=page&action=cgu" class="nav-link px-2 link-primary">Conditions générales d’Utilisation</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </footer>

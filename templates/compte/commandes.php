@@ -23,6 +23,8 @@ $couleurs = [
         <p>Vous n'avez pas encore passé de commande.</p>
         <a href="index.php?controller=menu&action=list" class="btn btn-primary">Découvrir nos menus</a>
     <?php } else { ?>
+        <!-- Mobile first : sur téléphone, un tableau de 5 colonnes serait illisible.
+             Le tableau est caché par défaut (d-none) et n'apparaît qu'à partir de la tablette (d-md-block) -->
         <div class="table-responsive d-none d-md-block">
             <table class="table align-middle">
                 <thead>
@@ -51,6 +53,7 @@ $couleurs = [
                 </tbody>
             </table>
         </div>
+        <!-- Sur téléphone, chaque commande est affichée en carte ; les cartes disparaissent à partir de la tablette (d-md-none) -->
         <div class="d-md-none">
             <?php foreach ($commandes as $commande) { ?>
                 <a href="index.php?controller=compte&action=detail&numero=<?= urlencode($commande['numero_commande']) ?>" class="card mb-3 text-decoration-none text-reset">

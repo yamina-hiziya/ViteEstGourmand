@@ -17,7 +17,7 @@ $types = ['entrée' => 'Entrées', 'plat' => 'Plats', 'dessert' => 'Desserts'];
         <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
     <?php } ?>
 
-    <form method="POST" novalidate>
+    <form method="POST">
     <?= \App\Tools\Csrf::champ() ?>
         <h2 class="h5 mt-4">Vos informations</h2>
         <div class="row g-3 mb-3">

@@ -11,7 +11,8 @@
         </div>
 
         <div class="col-12 col-lg-10 col-xl-9">
-            <form method="POST" class="p-4 p-md-5 border rounded-3 bg-body-tertiary" novalidate>
+            <!-- Sans novalidate : le navigateur bloque l'envoi tant qu'un champ required, email ou minlength n'est pas valide -->
+            <form method="POST" class="p-4 p-md-5 border rounded-3 bg-body-tertiary">
             <?= \App\Tools\Csrf::champ() ?>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
@@ -83,7 +84,11 @@
                     <div class="col-12">
                         <div class="input-group has-validation">
                             <div class="form-floating <?= isset($errors['password']) ? 'is-invalid' : '' ?>">
-                                <input type="password" class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>" id="password" name="password" placeholder="Mot de passe" required minlength="10" aria-describedby="aidePassword">
+                                <!-- required : champ obligatoire ; minlength : 10 caractères au moins.
+                                     La règle complète (majuscule, minuscule, chiffre, caractère spécial) est vérifiée par verifier-mdp.js -->
+                                <input type="password" id="password" name="password" placeholder="Mot de passe"
+                                    class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
+                                    required minlength="10" aria-describedby="aidePassword">
                                 <label for="password">Mot de passe</label>
                             </div>
                             <button type="button" class="btn btn-outline-secondary" data-cible="password" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
@@ -124,4 +129,5 @@
     </div>
 </div>
 <script src="/public/assets/js/afficher-mdp.js"></script>
+<script src="/public/assets/js/verifier-mdp.js"></script>
 <?php require_once _ROOTPATH_ . '/templates/footer.php'; ?>
